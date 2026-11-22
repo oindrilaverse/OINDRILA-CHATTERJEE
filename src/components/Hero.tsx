@@ -60,13 +60,16 @@ export default function Hero() {
           <h1 className="heading-xl mb-12 tracking-[-0.07em] bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40 leading-[0.85]">
             OINDRILA <br /> CHATTERJEE
           </h1>
+          <div className="mt-8 flex justify-center">
+            <img src="/profile.jpg" alt="Oindrila Chatterjee" className="rounded-full w-32 h-32 object-cover" />
+          </div>
           
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 1.2 }}
           >
-            <h2 className="text-sm md:text-base font-light tracking-[0.5em] text-accent-cyan uppercase mb-12 opacity-80">Full Stack Developer | AI-Powered SaaS Builder | Next.js, TypeScript, Node.js & PostgreSQL</h2>
+            <h2 className="text-sm md:text-base font-light tracking-[0.5em] text-accent-cyan uppercase mb-12 opacity-80">Full Stack Developer | AI-Powered SaaS Builder | Next.js, TypeScript, Node.js, PostgreSQL</h2>
             <p className="text-xl md:text-2xl text-white/40 max-w-2xl mx-auto mb-16 font-light italic leading-relaxed">
               “Architecting intelligent systems and AI-powered workflows with a human-centered approach.”
             </p>
