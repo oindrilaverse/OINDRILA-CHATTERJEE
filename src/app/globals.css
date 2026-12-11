@@ -5,30 +5,44 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
   --font-heading: var(--font-outfit);
-  
+  --font-mono: var(--font-mono);
+
+  /* Strict Obsidian + Cyan/Teal Palette Lock */
+  --color-obsidian-950: #04070b;
+  --color-obsidian-900: #05080a;
+  --color-obsidian-800: #0a0f14;
   --color-accent-cyan: #00f2ff;
+  --color-accent-teal: #008b99;
   --color-accent-blue: #0066ff;
-  --color-accent-purple: #7000ff;
 }
 
 :root {
   --background: #000000;
   --foreground: #ffffff;
+  --obsidian-surface: #05080a;
+  --obsidian-elevated: #0a0f14;
+  --accent-cyan: #00f2ff;
+  --accent-teal: #008b99;
+  --accent-blue: #0066ff;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
 }
 
-html, body {
-  background: var(--background);
-  color: var(--foreground);
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-  selection-background-color: var(--accent-cyan);
-  selection-color: #000;
+::selection {
+  background-color: #00f2ff;
+  color: #000000;
 }
 
 body {
@@ -37,7 +51,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-outfit), system-ui, sans-serif;
   letter-spacing: -0.04em;
   font-weight: 700;
@@ -46,7 +65,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Premium Layout & Spacing */
 .container-premium {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0 1.5rem;
   display: flex;
@@ -55,30 +74,63 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: center;
 }
 
-section {
-  padding: 10rem 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+@layer base {
+  section {
+    padding: 7rem 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
-/* Linear-style UI components */
+/* Frosted Glassmorphic & Obsidian Surfaces */
 .glass {
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(40px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(5, 8, 10, 0.72);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-dark {
+  background: rgba(5, 8, 10, 0.8);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.01);
-  border: 1px solid rgba(255, 255, 255, 0.03);
-  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  background: rgba(5, 8, 10, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .glass-card:hover {
-  border-color: rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(0, 242, 255, 0.22);
+  background: rgba(10, 15, 20, 0.82);
+}
+
+.obsidian-panel {
+  background: linear-gradient(180deg, rgba(10, 15, 20, 0.78) 0%, rgba(5, 8, 10, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Technical Subtle Grid Overlay (matching design reference) */
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 242, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 242, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 18px rgba(0, 242, 255, 0.45);
+}
+
+.glow-cyan-sm {
+  box-shadow: 0 0 24px rgba(0, 242, 255, 0.12);
 }
 
 /* Typography Hierarchy */
@@ -91,8 +143,8 @@ section {
 }
 
 .heading-lg {
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  line-height: 1.1;
+  font-size: clamp(2.1rem, 4.8vw, 3.85rem);
+  line-height: 1.08;
   font-weight: 700;
   letter-spacing: -0.04em;
   text-align: center;
@@ -105,7 +157,7 @@ section {
 }
 
 .text-muted {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.45);
   font-weight: 400;
 }
 
@@ -119,11 +171,15 @@ section {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 242, 255, 0.18);
   border-radius: 10px;
 }
 
-/* Video Background styles */
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 255, 0.38);
+}
+
+/* Video Background styles (Hero only) */
 .video-bg {
   position: absolute;
   top: 50%;
@@ -135,16 +191,4 @@ section {
   transform: translate(-50%, -50%);
   object-fit: cover;
   z-index: 0;
-}
-
-/* Animation utilities */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.8s ease-out;
-}
-
-.reveal-on-scroll.visible {
-  opacity: 1;
-  transform: translateY(0);
 }

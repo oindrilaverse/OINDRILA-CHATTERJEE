@@ -1,29 +1,13 @@
-"use client";
+import Hero from "@/components/home/Hero";
+import ProjectsShowcase from "@/components/projects/ProjectsShowcase";
+import HomeOverview from "@/components/home/HomeOverview";
 
-import SmoothScroll from "@/components/SmoothScroll";
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import { ProfessionalSummary, TechnicalSkills } from "@/components/AboutAndSkills";
-import Journey from "@/components/ExperienceEducationContact"; // Experience & Education
-import { FeaturedProjects } from "@/components/Projects";
-import TechStack from "@/components/TechStack";
-import Certifications from "@/components/Certifications";
-import ContactFooter from "@/components/ContactFooter";
-
-export default function Home() {
+export default function HomePage() {
   return (
-    <SmoothScroll>
-      <main className="relative bg-black text-white selection:bg-accent-cyan selection:text-black">
-        <Navbar />
-        <Hero />
-        <ProfessionalSummary />
-        <TechnicalSkills />
-        <TechStack />
-        <Journey />
-        <FeaturedProjects />
-        <Certifications />
-        <ContactFooter />
-      </main>
-    </SmoothScroll>
+    <div className="relative">
+      <Hero />
+      <ProjectsShowcase embedded />
+      <HomeOverview />
+    </div>
   );
 }
