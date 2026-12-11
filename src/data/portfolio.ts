@@ -161,11 +161,11 @@ export const CERTIFICATIONS = [
     credentialNote: "Verified Coursera Credential",
   },
   {
-    name: "Prompt Engineering",
+    name: "Prompt Engineering for ChatGPT",
     issuer: "Vanderbilt University",
-    link: null,
+    link: "https://www.coursera.org/account/accomplishments/verify/5AXU17IQKQW3",
     verified: true,
-    credentialNote: "Specialization Certificate",
+    credentialNote: "Verified Coursera Credential",
   },
   {
     name: "Deloitte Technology Job Simulation",
