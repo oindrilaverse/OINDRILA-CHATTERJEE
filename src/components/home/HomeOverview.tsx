@@ -19,29 +19,30 @@ export default function HomeOverview() {
       <section id="about" className="py-24 sm:py-32 border-t border-white/[0.05]">
         <div className="container-premium text-center">
           <motion.span
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="text-accent-cyan font-mono text-[10px] uppercase tracking-[0.5em] mb-8 block"
           >
             [ Professional Summary ]
           </motion.span>
 
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
             className="heading-lg mb-12 max-w-4xl"
           >
             {PROFILE.summaryLead}
           </motion.h2>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.36, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             className="w-full max-w-3xl mx-auto space-y-8"
           >
             <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-mono text-white/65">

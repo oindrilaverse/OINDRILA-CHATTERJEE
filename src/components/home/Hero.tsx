@@ -27,7 +27,10 @@ const QUICK_NAV = [
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden pt-28 pb-24 px-4 bg-black z-20">
+    <section
+      id="hero-section"
+      className="relative min-h-screen w-full flex items-center justify-center overflow-hidden pt-28 pb-24 px-4 bg-black z-20"
+    >
       {/* Ambient Video Background — strictly scoped to Home Hero */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-[#04070B]">
         <video
@@ -36,6 +39,7 @@ export default function Hero() {
           loop
           playsInline
           preload="auto"
+          poster="/hero-poster.webp"
           className="video-bg opacity-80"
         >
           <source src={PROFILE.heroVideo} type="video/mp4" />
@@ -55,9 +59,9 @@ export default function Hero() {
       <div className="container-premium relative z-20 text-center">
         {/* Recruiter Quick Nav */}
         <motion.div
-          initial={{ opacity: 0, y: -16 }}
+          initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
+          transition={{ duration: 0.34, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12"
         >
           {QUICK_NAV.map((item) => (
@@ -75,16 +79,16 @@ export default function Hero() {
         </motion.div>
 
         <div className="max-w-5xl mx-auto flex flex-col items-center">
-          <EditorialReveal delay={0.15}>
+          <EditorialReveal delay={0.08}>
             <h1 className="heading-xl mb-8 tracking-[-0.07em] bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-white/60 leading-[0.86] drop-shadow-[0_12px_36px_rgba(0,0,0,0.85)]">
               OINDRILA <br /> CHATTERJEE
             </h1>
           </EditorialReveal>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.8 }}
+            transition={{ delay: 0.16, duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl"
           >
             <h2 className="text-xs sm:text-sm md:text-base font-medium tracking-[0.3em] sm:tracking-[0.42em] text-accent-cyan uppercase mb-6 drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
@@ -96,9 +100,9 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55, duration: 0.8 }}
+            transition={{ delay: 0.24, duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-wrap items-center justify-center gap-4 sm:gap-6"
           >
             <MagneticButton>
@@ -151,14 +155,14 @@ export default function Hero() {
         href="#projects"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 1 }}
+        transition={{ delay: 0.42, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-45 hover:opacity-90 transition-opacity z-20"
       >
         <span className="text-[9px] uppercase tracking-[0.55em] text-white font-mono">
           Scroll Architecture
         </span>
         <motion.div
-          animate={{ y: [0, 8, 0] }}
+          animate={{ y: [0, 5, 0] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
         >
           <ChevronDown className="text-accent-cyan" size={18} />

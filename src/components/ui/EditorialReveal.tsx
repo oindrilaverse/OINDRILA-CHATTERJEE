@@ -17,10 +17,10 @@ export default function EditorialReveal({
   return (
     <div className={cn("overflow-hidden", className)}>
       <motion.div
-        initial={{ y: "100%", opacity: 0 }}
+        initial={{ y: "28%", opacity: 0 }}
         animate={{ y: "0%", opacity: 1 }}
         transition={{
-          duration: 0.78,
+          duration: 0.42,
           delay,
           ease: [0.22, 1, 0.36, 1],
         }}

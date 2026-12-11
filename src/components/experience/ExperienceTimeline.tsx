@@ -76,10 +76,10 @@ export default function ExperienceTimeline() {
           {WORK_EXPERIENCE.map((exp, idx) => (
             <motion.div
               key={exp.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ delay: idx * 0.06 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.34, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
               className="relative"
             >
               {/* Node */}
@@ -147,10 +147,10 @@ export default function ExperienceTimeline() {
           {EDUCATION.map((edu, idx) => (
             <motion.div
               key={edu.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ delay: idx * 0.06 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.34, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
               className="relative"
             >
               <div className="absolute -left-[29px] sm:-left-[53px] top-7 w-4 h-4 rounded-full bg-[#04070B] border-2 border-accent-blue shadow-[0_0_12px_rgba(0,102,255,0.5)] flex items-center justify-center">

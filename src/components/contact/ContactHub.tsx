@@ -40,9 +40,9 @@ export default function ContactHub() {
         {/* Primary Contact Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 text-left">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
+            transition={{ duration: 0.32, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
           >
             <SpotlightCard className="p-7 h-full flex flex-col justify-between">
               <div>
@@ -85,9 +85,9 @@ export default function ContactHub() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.16 }}
+            transition={{ duration: 0.32, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
             <SpotlightCard className="p-7 h-full flex flex-col justify-between">
               <div>

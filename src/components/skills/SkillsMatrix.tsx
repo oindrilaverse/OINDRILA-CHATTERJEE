@@ -80,10 +80,10 @@ export default function SkillsMatrix() {
           {CORE_ARSENAL.map((skill, idx) => (
             <motion.div
               key={skill.name}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.06 }}
+              transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
             >
               <SpotlightCard className="p-8 text-center flex flex-col items-center">
                 <div className="w-12 h-12 rounded-2xl bg-accent-cyan/10 border border-accent-cyan/25 flex items-center justify-center text-accent-cyan mb-5">
@@ -113,10 +113,10 @@ export default function SkillsMatrix() {
             {TECH_STACK_CATEGORIES.map((category, idx) => (
               <motion.div
                 key={category.title}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.04 }}
+                transition={{ duration: 0.3, delay: idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
               >
                 <SpotlightCard className="p-6 h-full flex flex-col">
                   <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/[0.06]">
@@ -154,10 +154,10 @@ export default function SkillsMatrix() {
             {SOFT_SKILLS.map((skill, idx) => (
               <motion.div
                 key={skill.name}
-                initial={{ opacity: 0, scale: 0.96 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.05 }}
+                transition={{ duration: 0.28, delay: idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
               >
                 <SpotlightCard className="p-5 flex flex-col items-center text-center gap-3">
                   <div className="text-accent-cyan/80">{SOFT_ICONS[skill.iconKey]}</div>
@@ -216,10 +216,10 @@ export default function SkillsMatrix() {
               return (
                 <motion.div
                   key={`${cert.issuer}-${cert.name}`}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: idx * 0.06 }}
+                  transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {cert.link ? (
                     <a

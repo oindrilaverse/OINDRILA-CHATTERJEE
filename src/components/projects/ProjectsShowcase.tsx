@@ -85,7 +85,7 @@ export default function ProjectsShowcase({
                   {isActive && (
                     <motion.span
                       layoutId="project-filter-pill"
-                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                       className="absolute inset-0 rounded-xl sm:rounded-full bg-accent-cyan shadow-[0_0_20px_rgba(0,242,255,0.35)]"
                     />
                   )}
@@ -114,10 +114,10 @@ export default function ProjectsShowcase({
                 key={project.id}
                 id={project.id}
                 layout
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, delay: idx * 0.04 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.3, delay: idx * 0.03, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
                   "scroll-mt-28",
                   filteredProjects.length % 2 === 1 &&

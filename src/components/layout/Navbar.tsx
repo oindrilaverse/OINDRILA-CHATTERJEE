@@ -79,7 +79,7 @@ export default function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="navbar-active-pill"
-                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute inset-0 rounded-full bg-accent-cyan/[0.12] border border-accent-cyan/40 shadow-[0_0_18px_rgba(0,242,255,0.18)]"
                   />
                 )}
@@ -87,7 +87,7 @@ export default function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="navbar-active-underline"
-                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute bottom-0.5 left-4 right-4 h-[1.5px] bg-accent-cyan rounded-full shadow-[0_0_8px_#00f2ff]"
                   />
                 )}

@@ -13,13 +13,13 @@ interface MagneticButtonProps {
 export default function MagneticButton({
   children,
   className,
-  strength = 0.28,
+  strength = 0.18,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 260, damping: 20, mass: 0.5 });
-  const springY = useSpring(y, { stiffness: 260, damping: 20, mass: 0.5 });
+  const springX = useSpring(x, { stiffness: 380, damping: 32, mass: 0.4 });
+  const springY = useSpring(y, { stiffness: 380, damping: 32, mass: 0.4 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (window.matchMedia("(pointer: coarse)").matches) return;

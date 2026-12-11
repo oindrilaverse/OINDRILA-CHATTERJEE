@@ -281,8 +281,8 @@ export const PROJECTS: ProjectItem[] = [
       "Pydantic",
       "Streamlit",
     ],
-    liveUrl: "https://agent-expense-auditor-xi.vercel.app/docs",
-    liveLabel: "Live Swagger API",
+    liveUrl: "https://agent-expense-auditor-xi.vercel.app/",
+    liveLabel: "Live Platform",
     repoUrl: "https://github.com/oindrilaverse/AGENT-EXPENSE-AUDITOR",
     repoLabel: "Source Code",
     blueprint: {
